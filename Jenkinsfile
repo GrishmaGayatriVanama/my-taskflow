@@ -9,10 +9,12 @@ pipeline {
         }
 
         stage('Backend Dependencies') {
-            steps {
-                echo 'Installing backend dependencies'
+                steps {
+                    dir('backend') {
+                        bat 'npm install'
+                    }
+                }
             }
-        }
 
         stage('Frontend Dependencies') {
             steps {
