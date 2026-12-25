@@ -20,7 +20,9 @@ pipeline {
 
         stage('Frontend Dependencies') {
             steps {
-                echo 'Installing frontend dependencies'
+                dir('frontend') {
+                    bat 'npm install'
+                }
             }
         }
 
@@ -34,13 +36,17 @@ pipeline {
 
         stage('Frontend Tests') {
             steps {
-                echo 'Running frontend tests'
+                dir('frontend') {
+                    bat 'npm test'
+                }
             }
         }
 
         stage('Frontend Build') {
             steps {
-                echo 'Building React frontend'
+                dir('frontend') {
+                    bat 'npm run build'
+                }
             }
         }
     }
