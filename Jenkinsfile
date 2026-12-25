@@ -49,5 +49,10 @@ pipeline {
                 }
             }
         }
+        stage('Archive Frontend Build') {
+                steps {
+                    archiveArtifacts artifacts: 'frontend/dist/**', fingerprint: true
+                }
+            }
     }
 }
