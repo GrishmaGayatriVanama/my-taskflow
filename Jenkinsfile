@@ -1,7 +1,9 @@
+
 pipeline {
     agent any
 
     stages {
+
         stage('Checkout Confirmation') {
             steps {
                 echo 'TaskFlow source code is available'
@@ -9,12 +11,12 @@ pipeline {
         }
 
         stage('Backend Dependencies') {
-                steps {
-                    dir('backend') {
-                        bat 'npm install'
-                    }
+            steps {
+                dir('backend') {
+                    bat 'npm install'
                 }
             }
+        }
 
         stage('Frontend Dependencies') {
             steps {
@@ -24,7 +26,9 @@ pipeline {
 
         stage('Backend Tests') {
             steps {
-                echo 'Running backend tests'
+                dir('backend') {
+                    bat 'npm test'
+                }
             }
         }
 
