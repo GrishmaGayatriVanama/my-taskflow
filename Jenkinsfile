@@ -57,13 +57,13 @@ pipeline {
 
         stage('Docker Check') {
             steps {
-                bat 'dockerversion'
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" version'
             }
         }
 
         stage('Build Backend Docker Image') {
             steps {
-                bat 'docker build -t taskflow-backend:%BUILD_NUMBER% ./backend'
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t taskflow-backend:%BUILD_NUMBER% ./backend'
             }
         }
     }
