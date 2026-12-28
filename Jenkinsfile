@@ -63,7 +63,7 @@ pipeline {
 
         stage('Build Backend Docker Image') {
             steps {
-                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t taskflow-backend:%BUILD_NUMBER% ./backend'
+                bat 'docker build -t taskflow-backend:%BUILD_NUMBER% ./backend'
             }
         }
     }
