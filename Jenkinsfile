@@ -56,15 +56,21 @@ pipeline {
         }
 
         stage('Docker Check') {
-            steps {
-                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" version'
+                steps {
+                    bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" version'
+                }
             }
-        }
 
         stage('Build Backend Docker Image') {
-            steps {
-                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t taskflow-backend:%BUILD_NUMBER% ./backend'
+                steps {
+                    bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t taskflow-backend:%BUILD_NUMBER% ./backend'
+                }
             }
-        }
+
+        stage('Build Frontend Nginx Docker Image') {
+                steps {
+                    bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -f frontend/Dockerfile -t taskflow-frontend:%BUILD_NUMBER% .'
+                }
+}
     }
 }
