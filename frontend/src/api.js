@@ -1,13 +1,14 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 export async function getTasks() {
-  const response = await fetch(`${API_BASE_URL}/api/tasks`);
+  const response = await fetch(`${API_URL}/api/tasks`);
   if (!response.ok) throw new Error("Could not load tasks");
   return response.json();
 }
 
 export async function createTask(title) {
-  const response = await fetch(`${API_BASE_URL}/api/tasks`, {
+  const response = await fetch(`${API_URL}/api/tasks`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title }),
@@ -18,7 +19,7 @@ export async function createTask(title) {
 }
 
 export async function updateTask(id, changes) {
-  const response = await fetch(`${API_BASE_URL}/api/tasks/${id}`, {
+  const response = await fetch(`${API_URL}/api/tasks/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(changes),
@@ -29,7 +30,7 @@ export async function updateTask(id, changes) {
 }
 
 export async function deleteTask(id) {
-  const response = await fetch(`${API_BASE_URL}/api/tasks/${id}`, {
+  const response = await fetch(`${API_URL}/api/tasks/${id}`, {
     method: "DELETE",
   });
   if (!response.ok) throw new Error("Could not delete task");

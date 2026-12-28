@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -49,10 +48,23 @@ pipeline {
                 }
             }
         }
+
         stage('Archive Frontend Build') {
-                steps {
-                    archiveArtifacts artifacts: 'frontend/dist/**', fingerprint: true
-                }
+            steps {
+                archiveArtifacts artifacts: 'frontend/dist/**', fingerprint: true
             }
+        }
+
+        stage('Docker Check') {
+            steps {
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" version'
+            }
+        }
+
+        stage('Build Backend Docker Image') {
+            steps {
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t taskflow-backend:%BUILD_NUMBER% ./backend'
+            }
+        }
     }
 }
