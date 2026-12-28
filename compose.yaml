@@ -1,17 +1,14 @@
 services:
   backend:
-    build: ./backend
+    image: taskflow-backend:${BUILD_NUMBER}
     container_name: taskflow-backend
     ports:
       - "5000:5000"
 
   frontend:
-    image: nginx
+    image: taskflow-frontend:${BUILD_NUMBER}
     container_name: taskflow-frontend
     ports:
       - "8081:80"
-    volumes:
-      - ./frontend/dist:/usr/share/nginx/html:ro
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - backend

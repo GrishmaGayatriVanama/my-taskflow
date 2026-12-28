@@ -71,6 +71,12 @@ pipeline {
                 steps {
                     bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -f frontend/Dockerfile -t taskflow-frontend:%BUILD_NUMBER% .'
                 }
-}
+            }
+
+        stage('Validate Docker Compose') {
+            steps {
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" compose config'
+            }
+        }
     }
 }
