@@ -1,6 +1,14 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(
+            name: 'DEPLOY_ENV',
+            choices: ['development', 'testing', 'production'],
+            description: 'Select deployment environment'
+        )
+    }
+
     stages {
 
         stage('Checkout Confirmation') {
