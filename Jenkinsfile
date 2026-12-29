@@ -84,5 +84,12 @@ pipeline {
                     bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" compose -p taskflow up -d'
                 }
             }
+
+            stage('Smoke Tests') {
+                steps {
+                    bat 'curl -f http://localhost:8081'
+                    bat 'curl -f http://localhost:8081/api/tasks'
+                }
+            }
     }
 }
